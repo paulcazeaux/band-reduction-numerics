@@ -28,23 +28,26 @@ The tables (tab-separated `.tsv`, one header line) are written to `output/data_*
 as they are computed, and a step that is run again skips the values already saved: existing data
 files are never overwritten, so delete a data directory to recompute it.
 
-| Step | Script | Data directory | Figures |
-|---|---|---|---|
-| `chains` | `ssh_barrier.jl`, `flat_band_conv.jl` | `data_conv` | 1 |
-| `kekule_conv` | `kekule_conv.jl` | `data_kekule_A2_conv` | 2, SM1 |
-| `kekule_zm` | `kekule_zero_mode.jl` | `data_kekule_A2_zm` | 2 |
-| `kekule_scatter` | `kekule_scatter.jl` | `data_kekule_A2` | 2, SM5 |
-| `plasma_interface` | `plasma_interface.jl` | `data_interface_kz0.4` | 3, SM1 |
-| `plasma_ramp` | `plasma_ramp_compare.jl` | `data_kz0.4` | SM5 |
-| `longtime` | `ssh_longtime.jl` | `data_longtime` | SM2 |
-| `flat_longtime` | `flat_dichotomy.jl` | `data_longtime` | SM3 |
-| `rates_chains` | `sm_rates_chains.jl` | `data_sm` | SM1 |
-| `rates_plasma` | `sm_rates_plasma.jl` | `data_sm` | SM1 |
-| `rates_kekule` | `sm_rates_kekule.jl` | `data_sm` | SM1 |
-| `cutoff` | `kekule_cutoff.jl` | `data_sm` | SM4 |
-| `allsectors_plasma` | `sm_allsectors_plasma.jl` | `data_sm` | SM5 |
-| `allsectors_kekule` | `sm_allsectors_kekule.jl` | `data_sm` | SM5 |
-| `figures` | `figures_main.jl`, `figures_supplement.jl` | | all |
+| Step | Script | Data directory | Figures | Time |
+|---|---|---|---|---|
+| `chains` | `ssh_barrier.jl`, `flat_band_conv.jl` | `data_conv` | 1 | 8 min |
+| `kekule_conv` | `kekule_conv.jl` | `data_kekule_A2_conv` | 2, SM1 | 20 min |
+| `kekule_zm` | `kekule_zero_mode.jl` | `data_kekule_A2_zm` | 2 | 23 min |
+| `kekule_scatter` | `kekule_scatter.jl` | `data_kekule_A2` | 2, SM5 | 29 min |
+| `plasma_interface` | `plasma_interface.jl` | `data_interface_kz0.4` | 3, SM1 | 10 min |
+| `plasma_ramp` | `plasma_ramp_compare.jl` | `data_kz0.4` | SM5 | 4 min |
+| `longtime` | `ssh_longtime.jl` | `data_longtime` | SM2 | 6 h |
+| `flat_longtime` | `flat_dichotomy.jl` | `data_longtime` | SM3 | 1 h 20 min |
+| `rates_chains` | `sm_rates_chains.jl` | `data_sm` | SM1 | 25 min |
+| `rates_plasma` | `sm_rates_plasma.jl` | `data_sm` | SM1 | 12 min |
+| `rates_kekule` | `sm_rates_kekule.jl` | `data_sm` | SM1 | 15 min |
+| `cutoff` | `kekule_cutoff.jl` | `data_sm` | SM4 | 13 min |
+| `allsectors_plasma` | `sm_allsectors_plasma.jl` | `data_sm` | SM5 | 13 min |
+| `allsectors_kekule` | `sm_allsectors_kekule.jl` | `data_sm` | SM5 | 16 min |
+| `figures` | `figures_main.jl`, `figures_supplement.jl` | | all | < 1 min |
+
+Times are those of a full run from a fresh clone with 8 threads on an Apple M5 Pro (18 cores, shared
+with another job): about 10.5 hours in total. That run reproduced the figures of the paper.
 
 The parameters of each experiment are set in its script; the Kekulé and plasma-ramp scripts
 read theirs from the environment, as set in `run_all.sh`. The header of each script states what it
